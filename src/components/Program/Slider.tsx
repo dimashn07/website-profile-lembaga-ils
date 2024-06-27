@@ -16,12 +16,12 @@ const Slider = () => {
     src: string;
     title: string;
     desc: string;
-    link: string
+    link: string;
   }
 
   useEffect(() => {
     const fetchData = async () => {
-      const programCollection = collection(db, 'program');
+      const programCollection = collection(db, "program");
       const querySnapshot = await getDocs(query(programCollection));
       let fetchedContent: SlideContent[] = [];
       querySnapshot.forEach((doc) => {
@@ -66,22 +66,23 @@ const Slider = () => {
     <main className="grid place-items-center md:grid-cols-2 grid-cols-1 w-full mx-auto max-w-5xl shadow-2xl rounded-3xl overflow-hidden relative">
       <div className="w-full h-full relative overflow-hidden">
         {sliderContent.map((elem, idx) => (
-          <div
-            key={idx}
-            className={`absolute top-0 left-0 w-full h-full transition-transform duration-500 ease-in-out ${
-              idx === activeImage ? "" : "hidden"
-            } ${isZoomed ? "z-10" : ""}`}
-            style={{ transform: isZoomed ? "scale(1.2)" : "scale(1)" }}
-            onMouseEnter={() => setIsZoomed(true)}
-            onMouseLeave={() => setIsZoomed(false)}
-            onClick={() => handleImageClick(idx)}
-          >
-            <img
-              src={elem.src}
-              alt={elem.title}
-              className="w-full h-full object-cover cursor-pointer"
-            />
-          </div>
+          <a href={elem.link} key={idx}>
+            <div
+              className={`absolute top-0 left-0 w-full h-full transition-transform duration-500 ease-in-out ${
+                idx === activeImage ? "" : "hidden"
+              } ${isZoomed ? "z-10" : ""}`}
+              style={{ transform: isZoomed ? "scale(1.2)" : "scale(1)" }}
+              onMouseEnter={() => setIsZoomed(true)}
+              onMouseLeave={() => setIsZoomed(false)}
+              onClick={() => handleImageClick(idx)}
+            >
+              <img
+                src={elem.src}
+                alt={elem.title}
+                className="w-full h-full object-cover cursor-pointer"
+              />
+            </div>
+          </a>
         ))}
       </div>
       <Description
@@ -90,6 +91,14 @@ const Slider = () => {
         clickPrev={clickPrev}
         images={sliderContent}
       />
+      <style jsx>{`
+        @media (max-width: 414px) {
+          main {
+            width: 414px;
+            height: 896px;
+          }
+        }
+      `}</style>
     </main>
   );
 };
