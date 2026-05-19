@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import ModalVideo from "react-modal-video";
 import { collection, onSnapshot, query } from "firebase/firestore";
 import { db } from "@/app/firebaseConfig";
+import SectionTitle from "../Common/SectionTitle";
 
 const VideoProfil = () => {
   const [isOpen, setOpen] = useState(false);
@@ -43,14 +44,11 @@ const VideoProfil = () => {
     <section className="relative z-10 py-16 md:py-20 lg:py-28">
       <div className="container">
         {videoProfil && (
-          <div className="kontribusi">
-            <div className="text-center">
-              <div className="text-3xl font-bold mb-4">
-                Video Profil Inisiatif Lampung Sehat
-              </div>
-              <div className="text-lg mb-6">{videoProfil.deskripsi}</div>
-            </div>
-          </div>
+          <SectionTitle
+            title="Video Profil"
+            paragraph={videoProfil.deskripsi}
+            center
+          />
         )}
         {videoProfil && (
           <div className="mb-4 flex flex-wrap">

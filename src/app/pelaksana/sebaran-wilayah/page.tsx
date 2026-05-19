@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react';
-import Wilayah from './wilayah';
+import Wilayah from '../../../components/CakupanKerja/wilayah';
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import { collection, onSnapshot, orderBy, query } from 'firebase/firestore';
 import { db } from '@/app/firebaseConfig';

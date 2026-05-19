@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 
 const Slider = () => {
   const [activeImage, setActiveImage] = useState(0);
-  const [isZoomed, setIsZoomed] = useState(false);
   const [sliderContent, setSliderContent] = useState<SlideContent[]>([]);
 
   const router = useRouter();
@@ -57,7 +56,6 @@ const Slider = () => {
   }, [activeImage]);
 
   const handleImageClick = (index) => {
-    console.log("View details of image:", index);
     const link = sliderContent[index].link;
     router.push(link);
   };
@@ -66,15 +64,11 @@ const Slider = () => {
     <main className="grid place-items-center md:grid-cols-2 grid-cols-1 w-full mx-auto max-w-5xl shadow-2xl rounded-3xl overflow-hidden relative">
       <div className="w-full h-full relative overflow-hidden">
         {sliderContent.map((elem, idx) => (
-          <a href={elem.link} key={idx}>
+          <a href={elem.link} key={idx} className="group">
             <div
-              className={`absolute top-0 left-0 w-full h-full transition-transform duration-500 ease-in-out ${
+              className={`relative w-full h-full overflow-hidden transition-transform duration-500 ease-in-out group-hover:scale-105 ${
                 idx === activeImage ? "" : "hidden"
-              } ${isZoomed ? "z-10" : ""}`}
-              style={{ transform: isZoomed ? "scale(1.2)" : "scale(1)" }}
-              onMouseEnter={() => setIsZoomed(true)}
-              onMouseLeave={() => setIsZoomed(false)}
-              onClick={() => handleImageClick(idx)}
+              }`}
             >
               <img
                 src={elem.src}
@@ -91,14 +85,6 @@ const Slider = () => {
         clickPrev={clickPrev}
         images={sliderContent}
       />
-      <style jsx>{`
-        @media (max-width: 414px) {
-          main {
-            width: 414px;
-            height: 896px;
-          }
-        }
-      `}</style>
     </main>
   );
 };

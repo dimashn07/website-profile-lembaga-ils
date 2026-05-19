@@ -75,11 +75,11 @@ const App = () => {
   }, [active, sliderContent]);
 
   return (
-    <div>
-      <div className="rounded-xl relative shadow-lg overflow-hidden">
-        <div className="w-[600px] h-[400px] relative">
-          {sliderContent.map((item, i) => (
-            <img
+      <div className="container mx-auto px-4">
+        <div className="rounded-xl relative shadow-lg overflow-hidden">
+          <div className="relative w-full h-64 md:h-96">
+            {sliderContent.map((item, i) => (
+              <img
                 src={item.img}
                 key={i}
                 alt="slideImg"
@@ -88,36 +88,35 @@ const App = () => {
                 }`}
                 style={{ transition: 'clip-path 2.5s ease-out' }}
               />
-          ))}
-          <img
-            src={sliderContent[active]?.img || ""}
-            alt="previmg"
-            className="w-full h-full object-cover"
-            style={{ transition: 'clip-path 2.5s ease-out' }}
-          />
-        </div>
-        <div>
-          <button id="back" ref={prevRef} onClick={() => Slide("prev")}>
-            <ChevronLeftIcon className="h-10 w-10 text-black" />
-          </button>
-          <button
-            id="forward"
-            ref={nextRef}
-            className="right-0"
-            onClick={() => Slide("next")}
-          >
-            <ChevronRightIcon className="h-10 w-10 text-black" />
-          </button>
-        </div>
-        <div className="content" ref={contentRef}>
-          <h1 ref={nameRef} className="text-black">{sliderContent[active]?.name}</h1>
-          <p className="text-black">
-            {sliderContent[active]?.description || ""}
-          </p>
+            ))}
+            <img
+              src={sliderContent[active]?.img || ""}
+              alt="previmg"
+              className="w-full h-full object-cover"
+              style={{ transition: 'clip-path 2.5s ease-out' }}
+            />
+          </div>
+          <div className="flex justify-between items-center mt-4">
+            <button id="back" ref={prevRef} onClick={() => Slide("prev")}>
+              <ChevronLeftIcon className="h-10 w-10 text-black" />
+            </button>
+            <button
+              id="forward"
+              ref={nextRef}
+              onClick={() => Slide("next")}
+            >
+              <ChevronRightIcon className="h-10 w-10 text-black" />
+            </button>
+          </div>
+          <div className="content mt-4 text-center" ref={contentRef}>
+            <h1 ref={nameRef} className="text-black text-lg md:text-xl lg:text-2xl">{sliderContent[active]?.name}</h1>
+            <p className="text-black text-sm md:text-base lg:text-lg">
+              {sliderContent[active]?.description || ""}
+            </p>
+          </div>
         </div>
       </div>
-    </div>
-  );
+  );  
 };
 
 export default App;

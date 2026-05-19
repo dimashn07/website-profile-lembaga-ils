@@ -53,7 +53,7 @@ const Footer = () => {
                   />
                   <Image
                     src="/images/logo/logo-ils-footer.svg"
-                    alt="logo"
+                    alt="logo dark"
                     className="hidden w-full dark:block"
                     width={140}
                     height={30}
@@ -151,7 +151,7 @@ const Footer = () => {
         </div>
 
         <div className="absolute right-0 top-0 z-50 w-1/2" style={{ marginTop: '64px', marginRight: '120px', boxShadow: '0 4px 8px rgba(0, 0, 0, 0.5)', borderRadius: '8px' }}>
-          <LoadScript googleMapsApiKey="AIzaSyBkWQ9aZByT37smbe_M_-QLXoNZ3KAlnZI">
+          <LoadScript googleMapsApiKey="">
             <GoogleMap
               mapContainerStyle={{ width: '100%', height: '300px', borderRadius: '8px' }}
               center={markers.length > 0 ? markers[markers.length - 1] : { lat: -5.385181300240061, lng: 105.2740416303906 }}

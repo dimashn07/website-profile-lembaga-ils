@@ -4,13 +4,16 @@ import Popup from "./Popup";
 
 const Program = () => {
   return (
-    <main className="bg-gray-light dark:bg-bg-color-dark py-16 md:py-20 lg:py-28" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-      <Popup />
-      <div style={{ marginTop: '35px', marginBottom: 'auto' }}>
-        <Slider />
+    <section className="bg-gray-light dark:bg-bg-color-dark py-16 md:py-20 lg:py-28">
+      <div className="container mx-auto px-4">
+        <Popup />
+        <div className="mt-10 md:mt-10 lg:mt-10 mb-auto">
+          <Slider />
+        </div>
       </div>
-    </main>
+    </section>
   );
+  
 };
 
 export default Program;

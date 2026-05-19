@@ -159,10 +159,13 @@ const FormBerita = ({ handleSimpanClick, mode, error, title, setTitle, content, 
         </div>
       )}
       <div className="flex justify-end justify-items-center">
-        <span onClick={handleKembaliClick} className="cursor-pointer font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 bg-gray-500 text-gray-700 border-gray-600 hover:bg-gray-300 hover:border-gray-600 focus:ring-gray-700">
+        <span
+          onClick={handleKembaliClick}
+          className="cursor-pointer text-black bg-white hover:bg-gray-200 hover:text-gray-800 transition-colors duration-300 font-bold rounded-lg text-sm px-5 py-2.5 me-2 mb-2"
+        >
           Kembali
         </span>
-        <button type="submit" className="cursor-pointer dark:text-gray-900 dark:bg-white border dark:border-gray-300 dark:focus:outline-none dark:hover:bg-gray-100 dark:focus:ring-4 dark:focus:ring-gray-100 font-bold rounded-lg text-sm px-5 py-2.5 me-2 mb-2 bg-gray-800 text-white border-gray-600 hover:bg-gray-700 hover:border-gray-600 focus:ring-gray-700">
+        <button type="submit" className="cursor-pointer text-white bg-primary hover:bg-opacity-90 font-bold rounded-lg text-sm px-5 py-2.5 me-2 mb-2">
           Kirim
         </button>
       </div>

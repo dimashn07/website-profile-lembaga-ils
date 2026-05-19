@@ -15,7 +15,7 @@ module.exports = {
     },
 
     screens: {
-      xs: "450px",
+      xs: "414px",
       // => @media (min-width: 450px) { ... }
 
       sm: "575px",

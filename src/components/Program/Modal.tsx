@@ -63,8 +63,8 @@ const Modal = ({ isOpen, onClose }) => {
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center overflow-x-hidden overflow-y-auto outline-none focus:outline-none">
           <div className="fixed inset-0 bg-black opacity-50"></div>
-          <div className="relative w-auto max-w-lg mx-auto my-6">
-            <div className="relative flex flex-col w-full bg-white border-0 rounded-lg shadow-lg outline-none focus:outline-none modal-content p-0">
+          <div className="relative w-auto mx-auto my-6 max-w-xs sm:max-w-xs md:max-w-sm lg:max-w-sm xl:max-w-md">
+            <div className="relative flex flex-col w-full bg-white border-0 rounded-lg shadow-lg outline-none focus:outline-none">
               {modal.map((item) => (
                 <div className="relative my-8 p-6 pt-0 flex-auto">
                   <img
@@ -72,7 +72,7 @@ const Modal = ({ isOpen, onClose }) => {
                     alt="Image"
                     className="w-full h-auto"
                   />
-                  <div className="mt-4 text-black text-md text-justify leading-relaxed">
+                  <div className="mt-4 text-black text-xs md:text-sm text-justify leading-relaxed">
                     <span className="font-bold">Inisiatif Lampung Sehat -</span>
                     <span> {item.deskripsi} </span>
                   </div>
@@ -93,6 +93,8 @@ const Modal = ({ isOpen, onClose }) => {
       )}
     </>
   );
+  
+  
 };
 
 export default Modal;

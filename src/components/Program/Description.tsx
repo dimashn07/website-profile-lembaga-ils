@@ -38,63 +38,53 @@ const Description = ({ activeImage, clickNext, clickPrev, images }: Props) => {
   );
 
   return (
-    <div className="grid place-items-start w-full bg-[#a3da22] relative md:rounded-tr-3xl md:rounded-br-3xl">
-      {/* <div className="uppercase text-sm absolute right-4 top-2 underline-offset-4 underline">
-        Program Inisiatif Lampung Sehat
-      </div> */}
-      {images.map((elem, idx) => (
-        <div
-          key={idx}
-          className={`${
-            idx === activeImage
-              ? "block w-full h-full md:h-[80vh] py-20 md:px-20 px-10 text-left"
-              : "hidden"
-          }`}
-        >
-          <motion.div
-            initial={{
-              opacity: idx === activeImage ? 0 : 0.5,
-              scale: idx === activeImage ? 0.5 : 0.3,
-            }}
-            animate={{
-              opacity: idx === activeImage ? 1 : 0.5,
-              scale: idx === activeImage ? 1 : 0.3,
-            }}
-            transition={{
-              ease: "linear",
-              duration: 2,
-              x: { duration: 1 },
-            }}
-            className="w-full"
+    <div className="container bg-[#a3da22] relative mx-auto px-4">
+        {images.map((elem, idx) => (
+          <div
+            key={idx}
+            className={`${idx === activeImage ? "block" : "hidden"} w-full h-[50vh] md:h-[90vh] py-10 md:px-20 px-4 text-left`}
           >
-            <div className="pt-16 pb-16 text-3xl font-extrabold">
-              Inisiatif Lampung Sehat 
-              <div className="mt-6 text-5xl text-center">
-              {elem.title}
+            <motion.div
+              initial={{
+                opacity: idx === activeImage ? 0 : 0.5,
+                scale: idx === activeImage ? 0.5 : 0.3,
+              }}
+              animate={{
+                opacity: idx === activeImage ? 1 : 0.5,
+                scale: idx === activeImage ? 1 : 0.3,
+              }}
+              transition={{
+                ease: "linear",
+                duration: 2,
+                x: { duration: 1 },
+              }}
+              className="w-full"
+            >
+              <div className="pt-16 pb-8 md:pb-16 text-4xl md:text-5xl font-extrabold">
+                {elem.title}
+              </div>
+              <div className="leading-relaxed font-medium text-base md:text-lg tracking-wide italic text-gray-600" style={{ fontSize: '0.75rem' }}>
+                {elem.desc}
+              </div>
+            </motion.div>
+
+            <div className="absolute bottom-4 md:bottom-1 right-4 md:right-0 w-full flex justify-center items-center">
+              <div
+                className="absolute bottom-2 right-10 cursor-pointer"
+                onClick={clickPrev}
+              >
+                {leftSvg}
+              </div>
+              <div
+                className="absolute bottom-2 right-2 cursor-pointer"
+                onClick={clickNext}
+              >
+                {rightSvg}
               </div>
             </div>
-            <div className="leading-relaxed font-medium text-base tracking-wide h-60 md:h-40 italic text-gray-600">
-              {elem.desc}
-            </div>
-          </motion.div>
-
-          <div className="absolute md:bottom-1 bottom-10 right-10 md:right-0 w-full flex justify-center items-center">
-            <div
-              className="absolute bottom-2 right-10 cursor-pointer"
-              onClick={clickPrev}
-            >
-              {leftSvg}
-            </div>
-
-            <div
-              className="absolute bottom-2 right-2 cursor-pointer"
-              onClick={clickNext}
-            >
-              {rightSvg}
-            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      
     </div>
   );
 };

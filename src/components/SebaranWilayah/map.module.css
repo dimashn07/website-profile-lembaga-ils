@@ -1,0 +1,83 @@
+.mapContainer {
+  margin-top: 100px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.cityDescription {
+  width: 500px;
+  padding: 10px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.cityName {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.KotaBandarLampung {
+  color: #203c63;
+}
+
+.KabLamTim {
+  color: #e24a32;
+}
+
+.KabLamTeng {
+  color: #8cb1aa;
+}
+
+.KabLamSel {
+  color: #277393;
+}
+
+.KabLamTara {
+  color: #be9b7b;
+}
+
+.KabPes {
+  color: #33919d;
+}
+
+.KabTubaba {
+  color: #33919d;
+}
+
+.KabPring {
+  color: #f2703c;
+}
+
+.KabTang {
+  color: #f7ac72;
+}
+
+.cityDescription p {
+  margin: 20px 0;
+}
+
+@media (max-width: 768px) {
+  .mapContainer {
+    margin-top: 10px;
+    flex-direction: column;
+    align-items: center;
+
+  .cityDescription {
+    margin-top: 20px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .cityDescription p {
+    margin: 5px 0;
+  }
+
+  .cityName {
+    font-size: 15px;
+  }
+}
+}
